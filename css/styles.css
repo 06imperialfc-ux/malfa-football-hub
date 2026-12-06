@@ -206,6 +206,12 @@ html[data-theme="dark"] .status.verified { background: #153429; border-color: #2
 .stream-filter:hover, .stream-filter.active { border-color: var(--brand); background: var(--brand); color: #fff; }
 .search-input, .select-input { min-height: 44px; border: 1px solid var(--line); border-radius: 3px; background: var(--card); color: var(--text); padding: 0 13px; }
 .search-input { width: min(100%, 330px); }
+body:is([data-page="fixtures"], [data-page="matches"]) .toolbar { justify-content: flex-end; }
+body:is([data-page="fixtures"], [data-page="matches"]) .toolbar .muted { margin-right: auto; }
+@media (max-width: 480px) {
+  body:is([data-page="fixtures"], [data-page="matches"]) .toolbar .muted { flex-basis: 100%; }
+  body:is([data-page="fixtures"], [data-page="matches"]) .toolbar .search-input { flex: 1 1 100%; width: 100%; }
+}
 
 .match-list { display: grid; gap: 10px; }
 .match-card { display: grid; grid-template-columns: 150px 1fr 180px; align-items: center; gap: 20px; padding: 18px 20px; border: 1px solid var(--line); background: var(--card); }
