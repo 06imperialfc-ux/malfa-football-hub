@@ -1,6 +1,6 @@
 # MALFA CMS Production Setup
 
-This setup uses Supabase for the shared database, administrator login and media storage. The public website remains a static site that can be hosted on GitHub Pages.
+This setup uses Supabase for the shared database, administrator login and media storage. The public site and the unlisted administrator route are built for Vercel using `scripts/build.cjs` and `vercel.json`.
 
 ## 1. Create the Supabase project
 
@@ -47,7 +47,13 @@ join auth.users au on au.id = adm.user_id;
 
 Only users listed in `public.admin_users` can edit the CMS.
 
-After the first superadmin exists, run `malfa-role-scope-migration.sql`. The separate admin portal can then grant `league_admin` access to selected competitions and `club_admin` access to selected clubs. A target email must already exist in Supabase Authentication before access can be granted.
+After the first superadmin exists, run these migrations in order in Supabase SQL Editor:
+
+1. `malfa-security-hardening.sql` — narrows administrator policies and adds audit logging.
+2. `malfa-role-scope-migration.sql` — adds league and club roles with assignments.
+3. `malfa-access-boundaries.sql` — restricts private records and media changes to assigned administrators.
+
+The admin portal can then grant `league_admin` access to selected competitions and `club_admin` access to selected clubs. A target email must already exist in Supabase Authentication before access can be granted. Check which migrations have already been applied before changing a live database; repository files alone cannot confirm its current policies.
 
 ## 4. Lock down public sign-ups
 
@@ -77,7 +83,7 @@ The publishable key is intended for browser use with Row Level Security. Never a
 Run the folder using a local web server, then check:
 
 1. The public site loads all eight divisions.
-2. `admin.html` displays **Live CMS**, not **Demo mode**.
+2. The local `admin.html` displays **Live CMS**.
 3. The administrator can sign in.
 4. A test club can be created with a crest.
 5. The test club appears publicly.
@@ -85,9 +91,9 @@ Run the folder using a local web server, then check:
 7. A verified finished result rebuilds its league table.
 8. A tournament remains hidden until **Reveal publicly** is enabled.
 
-## 7. Publish with GitHub Pages
+## 7. Publish with Vercel
 
-Upload the contents of the `mamelodi-football-hub` folder to the root of a GitHub repository. In the repository's **Settings > Pages**, select **Deploy from a branch**, choose the main branch and the root folder, then save.
+Connect the repository to Vercel. Its `vercel.json` runs `node scripts/build.cjs` and serves the generated `dist` directory. The public site does not link to the admin portal; authorised administrators open `/malfa-control/` directly on the deployed domain and sign in with their Supabase account. The route being unlisted is not an access control: the Supabase allow-list, role scopes and database policies are what restrict access. Direct requests to `/admin` and `/admin.html` are redirected to a 404 page in this deployment.
 
 ## Table calculation rules
 

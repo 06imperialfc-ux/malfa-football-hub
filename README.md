@@ -62,10 +62,8 @@ The public Vercel deployment blocks `/admin` and `/admin.html` and exposes no ad
 ## Launch order
 
 1. Create and secure Supabase.
-2. Run `supabase-schema.sql`.
-3. Create and allow-list the first administrator.
-4. Connect `js/cms-config.js`.
-5. Test locally.
-6. Upload to GitHub.
-7. Enable GitHub Pages.
-8. Add official clubs, fixtures and news.
+2. Run `supabase-schema.sql` and create and allow-list the first superadmin.
+3. Run `malfa-security-hardening.sql`, `malfa-role-scope-migration.sql`, then `malfa-access-boundaries.sql` in that order.
+4. Disable public Supabase sign-ups and connect `js/cms-config.js`.
+5. Test locally and deploy the repository with Vercel using `vercel.json`.
+6. Confirm admin sign-in at `/malfa-control/` and add official clubs, fixtures and news.

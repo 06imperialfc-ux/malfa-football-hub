@@ -7,6 +7,9 @@
 - [ ] `supabase-schema.sql` run successfully
 - [ ] First administrator created
 - [ ] Administrator added to `public.admin_users`
+- [ ] `malfa-security-hardening.sql` run
+- [ ] `malfa-role-scope-migration.sql` run
+- [ ] `malfa-access-boundaries.sql` run
 - [ ] Public sign-ups disabled
 
 ## Website connection
@@ -31,9 +34,10 @@
 
 - [ ] GitHub repository created
 - [ ] Website files uploaded to repository root
-- [ ] GitHub Pages enabled from main branch/root
+- [ ] Vercel deployed from the repository using `vercel.json`
 - [ ] Live public URL tested on desktop and mobile
-- [ ] Admin page tested from live URL
+- [ ] Authorised admin sign-in tested at `/malfa-control/` on the live domain
+- [ ] Account outside the admin allow-list denied access
 - [ ] Temporary test content removed or clearly marked
 
 ## Presentation readiness
