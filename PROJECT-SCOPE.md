@@ -4,10 +4,7 @@
 
 The platform has been redesigned as an association website rather than a club website. It uses the MALFA red, graphite, white and neutral grey palette, editorial sports typography, squared controls and a separate light/dark appearance system.
 
-Typography is limited to two sans-serif families:
-
-- Archivo for display and headings
-- Inter for body text and interface controls
+Typography uses the visitor's local sans-serif fonts: a condensed system fallback for headings and the system UI font for body text. This removes the external font request and gives the page an immediate first render.
 
 ## Included divisions
 

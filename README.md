@@ -2,6 +2,19 @@
 
 A responsive multi-competition website for the Mamelodi Local Football Association.
 
+## Review build improvements
+
+- Search fixtures and results by team, ground or competition; search clubs by name or location.
+- Show match times explicitly in South African time and leave unpublished scores blank.
+- Give visitors a retry button when current competition data cannot load.
+- Show the number of published divisions and keep expired fixtures off the homepage feature.
+- Provide an accessible mobile menu with an Escape key close action and visible keyboard focus.
+- Put the secretariat contact details and direct email, telephone and Facebook links on the contact page. These were copied from the reference MALFA site and should be confirmed by the association before publication.
+- Trim public API responses to fields shown on each page. The homepage requests only the next 30 scheduled fixtures, three news items and four partners; the full story body loads on article pages only.
+- Remove the external font import and refine the visual system with restrained red accents, warm white surfaces, a charcoal hero panel and tighter type and spacing.
+
+The privacy notice still needs the association to confirm its official Information Officer email. Live tables, results, clubs and articles require approved records in Supabase; this project does not invent match data.
+
 ## Divisions
 
 - U11

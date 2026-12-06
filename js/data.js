@@ -4,7 +4,7 @@ window.LEAGUE_CONFIG = {
   strapline: "One association. Every division.",
   season: "2026",
   region: "Mamelodi, Pretoria",
-  email: "info@malfa.co.za",
+  email: "malfalfa756@gmail.com",
   logo: "assets/malfa-logo.png"
 };
 
