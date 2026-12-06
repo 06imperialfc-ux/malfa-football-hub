@@ -195,6 +195,13 @@ html[data-theme="dark"] .status.verified { background: #153429; border-color: #2
 .filter-button { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 13px; border: 1px solid var(--line); border-radius: 3px; background: var(--card); color: var(--muted); font-size: .77rem; font-weight: 800; text-transform: uppercase; }
 .filter-button:hover, .filter-button.active { background: var(--text); border-color: var(--text); color: var(--bg); }
 .competition-filter-mount { flex: 1 1 100%; width: 100%; }
+.competition-select-label { display: inline-flex; align-items: center; gap: 12px; color: var(--muted); font-size: .8rem; font-weight: 800; text-transform: uppercase; }
+.competition-select { width: min(100%, 330px); min-width: 220px; font: inherit; font-size: .88rem; font-weight: 600; text-transform: none; }
+.division-directory { display: grid; gap: 30px; }
+.division-list-group h2 { margin: 0 0 10px; font-size: 1.2rem; }
+.division-list { border-top: 1px solid var(--line); }
+.division-list a { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 15px 3px; border-bottom: 1px solid var(--line); }
+.division-list a span:last-child { color: var(--brand); font-size: .82rem; font-weight: 800; white-space: nowrap; }
 .competition-filter { display: grid; width: 100%; gap: 12px; }
 .division-filter-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .division-filter { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 18px; border: 1px solid var(--line); border-radius: 3px; background: var(--card); color: var(--muted); font-family: var(--font-display); font-size: .82rem; font-weight: 900; text-transform: uppercase; }

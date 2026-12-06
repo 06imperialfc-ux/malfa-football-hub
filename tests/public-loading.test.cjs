@@ -26,6 +26,7 @@ test('home fetches only upcoming fixtures and a short news list',async()=>{
  assert.equal(fixtures.searchParams.get('order'),'kickoff_at.asc');
  assert.equal(news.searchParams.get('limit'),'3');
  assert(!news.searchParams.get('select').includes('body'));
+ assert(!calls.some(u=>u.pathname.endsWith('/standings')));
 });
 test('request failures are surfaced without publishing partial state',async()=>{
  const run=setup('fixtures',async url=>({ok:!url.pathname.endsWith('/fixtures'),json:async()=>[{id:'x'}]}));
